@@ -2,15 +2,97 @@ const form = document.getElementById('translate-form');
 const sourceTextEl = document.getElementById('source-text');
 const targetLanguageEl = document.getElementById('target-language');
 const conversationLog = document.getElementById('conversation-log');
+const translateBtn = document.getElementById('translate-btn');
+const MAX_TEXT_LENGTH = 1200;
+const DISALLOWED_SYMBOLS = new Set(['{', '}', '$', '\\', '`']);
+const ALLOWED_TEXT_SYMBOLS = new Set([' ', '\n', '\t', '.', ',', '!', '?', ';', ':', '\'', '"', '(', ')', '-', '¿', '¡']);
 
-form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+function sanitizeUserText(text) {
+    const purified = DOMPurify.sanitize(String(text), {
+        ALLOWED_TAGS: [],
+        ALLOWED_ATTR: [],
+    });
 
-    const text = sourceTextEl.value.trim();
-    const language = targetLanguageEl.value;
+    let cleaned = '';
+    for (const char of purified) {
+        const code = char.charCodeAt(0);
+        const isControl = (code <= 31 && code !== 10 && code !== 9) || code === 127;
+
+        if (isControl) continue;
+        if (DISALLOWED_SYMBOLS.has(char)) continue;
+
+        cleaned += char;
+    }
+
+    return cleaned.trim();
+}
+
+function isLetter(char) {
+    return char.toLocaleLowerCase() !== char.toLocaleUpperCase();
+}
+
+function containsLetter(text) {
+    for (const char of text) {
+        if (isLetter(char)) return true;
+    }
+
+    return false;
+}
+
+function hasOnlyAllowedTextChars(text) {
+    for (const char of text) {
+        if (isLetter(char)) continue;
+        if (ALLOWED_TEXT_SYMBOLS.has(char)) continue;
+        if (char >= '0' && char <= '9') continue;
+
+        return false;
+    }
+
+    return true;
+}
+
+function validateTextInput(rawText) {
+    const text = sanitizeUserText(rawText);
 
     if (!text) {
-        showError('Please enter text to translate.');
+        return { valid: false, text: '', error: 'Please enter text to translate.' };
+    }
+
+    if (text.length > MAX_TEXT_LENGTH) {
+        return { valid: false, text: '', error: `Text is too long. Max ${MAX_TEXT_LENGTH} characters.` };
+    }
+
+    if (!containsLetter(text)) {
+        return { valid: false, text: '', error: 'Text must contain letters.' };
+    }
+
+    if (!hasOnlyAllowedTextChars(text)) {
+        return { valid: false, text: '', error: 'Only text characters are allowed.' };
+    }
+
+    return { valid: true, text, error: '' };
+}
+
+sourceTextEl.addEventListener('input', () => {
+    const cleaned = sanitizeUserText(sourceTextEl.value);
+    if (cleaned !== sourceTextEl.value) {
+        sourceTextEl.value = cleaned;
+    }
+
+    if (sourceTextEl.value.length > MAX_TEXT_LENGTH) {
+        sourceTextEl.value = sourceTextEl.value.slice(0, MAX_TEXT_LENGTH);
+    }
+});
+
+async function handleTranslate(event) {
+    event.preventDefault();
+
+    const validation = validateTextInput(sourceTextEl.value);
+    const text = validation.text;
+    const language = targetLanguageEl.value;
+
+    if (!validation.valid) {
+        showError(validation.error);
         return;
     }
 
@@ -25,6 +107,13 @@ form.addEventListener('submit', async (event) => {
         aiBubble.remove();
         showError(error.message);
     }
+}
+
+form.addEventListener('submit', handleTranslate);
+
+translateBtn.addEventListener('click', async (event) => {
+    event.preventDefault();
+    await handleTranslate(event);
 });
 
 async function translateText(sourceText, targetLanguage, targetElement) {
@@ -154,15 +243,27 @@ function editMessage(userBubble, aiText, language) {
     textarea.focus();
     textarea.select();
 
+    textarea.addEventListener('input', () => {
+        const cleaned = sanitizeUserText(textarea.value);
+        if (cleaned !== textarea.value) {
+            textarea.value = cleaned;
+        }
+
+        if (textarea.value.length > MAX_TEXT_LENGTH) {
+            textarea.value = textarea.value.slice(0, MAX_TEXT_LENGTH);
+        }
+    });
+
     cancelBtn.addEventListener('click', () => {
         renderUserBubble(userBubble, currentText, () => editMessage(userBubble, aiText, language));
     });
 
     saveBtn.addEventListener('click', async () => {
-        const nextText = textarea.value.trim();
+        const validation = validateTextInput(textarea.value);
+        const nextText = validation.text;
 
-        if (!nextText) {
-            showError('Text cannot be empty.');
+        if (!validation.valid) {
+            showError(validation.error);
             return;
         }
 
