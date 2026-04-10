@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Smythe&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div id="header-container">
+            <div id="header-wrapper">
+                <img id="logo" src="./assets/parrot.png"
+                    alt="A blue parrot flying and laughing, wearing a green pullover and with a red tail.">
+                <div id="title-container">
+                    <h1 id="title-h1" class="title">PollyGlot</h1>
+                    <h4 id="title-h4" class="title">Perfect Translation Every Time</h4>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="translator-shell" aria-label="Translator chat interface">
+            <div id="chat-panel">
+                <div id="conversation-log" aria-live="polite">
+                    <div id="chat-placeholder">
+                        <p>Your translated text will appear here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="translate-form" novalidate>
+                <label for="source-text" class="field-label">Text to translate</label>
+                <textarea id="source-text" name="sourceText" rows="5"
+                    placeholder="Type the text you want to translate here..."></textarea>
+
+                <div id="controls-row">
+                    <div class="control-group">
+                        <label for="target-language" class="field-label">Target language</label>
+                        <select id="target-language" name="targetLanguage">
+                            <option value="es">Spanish</option>
+                            <option value="en">English</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ja">Japanese</option>
+                            <option value="zh">Chinese</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="translate-btn">Translate</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="index.js" type="module"></script>
+</body>
+
+</html>

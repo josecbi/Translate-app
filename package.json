@@ -1,0 +1,23 @@
+{
+    "name": "translate-app",
+    "version": "1.0.0",
+    "description": "Translate app exercise",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "Jose",
+    "license": "ISC",
+    "dependencies": {
+        "dotenv": "^17.4.1",
+        "express": "^5.2.1",
+        "openai": "^6.34.0",
+        "sanitize-html": "^2.17.2"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14"
+    }
+}

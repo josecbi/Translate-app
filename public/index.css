@@ -1,0 +1,350 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+:root {
+    --bg-app: #f4f8fb;
+    --surface: #ffffff;
+    --surface-soft: #edf3f7;
+    --text-main: #0f172a;
+    --text-muted: #445064;
+    --brand: #1fa67a;
+    --brand-dark: #157c5c;
+    --user-bubble: #0f172a;
+    --ai-bubble: #ffffff;
+    --border-soft: #d7e3ec;
+    --shadow: 0 20px 45px rgba(16, 35, 56, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, #d8f3ea 0%, transparent 32%),
+        radial-gradient(circle at 90% 85%, #d6e8ff 0%, transparent 28%),
+        var(--bg-app);
+    color: var(--text-main);
+}
+
+#header-container {
+    width: 100%;
+    height: 34vh;
+    min-height: 220px;
+
+    background-image: url("/assets/worldmap.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#header-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#logo {
+    width: 150px;
+    margin-right: 2rem;
+}
+
+#title-h1 {
+    color: #32CD32;
+    font-size: clamp(2rem, 3vw, 3rem);
+}
+
+#title-h4 {
+    color: white;
+    letter-spacing: 0.05em;
+}
+
+main {
+    width: min(980px, 92vw);
+    margin: -52px auto 40px;
+}
+
+#translator-shell {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 200px);
+}
+
+#chat-panel {
+    background: var(--surface-soft);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #dde8f0;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 18px;
+    min-height: 0;
+}
+
+#conversation-log {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 180px;
+}
+
+#chat-placeholder {
+    min-height: 180px;
+    border: 1px dashed #bed0de;
+    border-radius: 12px;
+    background: #f7fbff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+}
+
+#chat-placeholder p {
+    color: #5f6f81;
+    font-size: 0.95rem;
+}
+
+.message {
+    max-width: 82%;
+    border-radius: 14px;
+    padding: 12px 14px;
+    line-height: 1.45;
+}
+
+.message p {
+    font-size: 0.96rem;
+}
+
+.message-system {
+    max-width: 100%;
+    background: #e3f9ef;
+    border: 1px dashed #97d8bd;
+    color: #104d3b;
+}
+
+
+.message-header .message-label {
+    margin-bottom: 0;
+    background: var(--user-bubble);
+    color: #f8fafc;
+}
+
+.message-ai {
+    background: var(--ai-bubble);
+    border: 1px solid #d8e4ef;
+}
+
+.message-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.message-header .message-label {
+    margin-bottom: 0;
+}
+
+.message-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.edit-btn {
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.message-user .edit-btn {
+    color: #f8fafc;
+}
+
+.message-user .edit-btn:hover {
+    opacity: 1;
+}
+
+.edit-textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.95rem;
+    border: 1px solid #d7e3ec;
+    border-radius: 8px;
+    resize: vertical;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.save-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.message-user .save-btn {
+    background: #1fa67a;
+    color: #f8fafc;
+    border-color: #1fa67a;
+}
+
+.message-user .save-btn:hover {
+    background: #157c5c;
+    border-color: #157c5c;
+}
+
+.message-user .cancel-btn {
+    background: transparent;
+    color: #f8fafc;
+    border-color: #f8fafc;
+}
+
+.message-user .cancel-btn:hover {
+    opacity: 0.8;
+}
+
+#translate-form {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+#source-text,
+#target-language {
+    width: 100%;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: var(--text-main);
+}
+
+#source-text {
+    resize: none;
+    min-height: 130px;
+}
+
+#source-text:focus,
+#target-language:focus {
+    outline: 2px solid rgba(31, 166, 122, 0.3);
+    border-color: var(--brand);
+}
+
+#controls-row {
+    margin-top: 4px;
+    display: flex;
+    align-items: end;
+    gap: 12px;
+}
+
+.control-group {
+    flex: 1;
+}
+
+#translate-btn {
+    border: none;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #ffffff;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+#translate-btn:hover {
+    background: var(--brand-dark);
+    transform: translateY(-1px);
+}
+
+#translate-btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 720px) {
+    #header-container {
+        height: 28vh;
+        min-height: 190px;
+    }
+
+    #logo {
+        width: 100px;
+        margin-right: 1rem;
+    }
+
+    #title-h4 {
+        font-size: 0.9rem;
+    }
+
+    main {
+        margin-top: -34px;
+    }
+
+    #translator-shell {
+        padding: 16px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    #controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #translate-btn {
+        width: 100%;
+    }
+}
