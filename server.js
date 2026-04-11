@@ -18,7 +18,7 @@ if (!process.env.OPENAI_API_KEY) {
 
 const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY,
-    ...(AI_URL && { baseURL: AI_URL }),
+    baseURL: AI_URL
 })
 
 const app = express()
