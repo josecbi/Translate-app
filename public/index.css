@@ -136,6 +136,13 @@ main {
     color: #104d3b;
 }
 
+.message-user {
+    align-self: flex-end;
+    background: var(--user-bubble);
+    color: #f8fafc;
+    border: 1px solid #1e293b;
+}
+
 
 .message-header .message-label {
     margin-bottom: 0;
