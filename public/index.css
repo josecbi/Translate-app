@@ -20,6 +20,8 @@
 }
 
 body {
+    font-size: 16px;
+    line-height: 1.5;
     min-height: 100vh;
     background:
         radial-gradient(circle at 15% 15%, #d8f3ea 0%, transparent 32%),
@@ -324,19 +326,31 @@ main {
     }
 
     #title-h4 {
-        font-size: 0.9rem;
+        font-size: 1rem;
     }
 
     main {
+        width: min(980px, 95vw);
         margin-top: -34px;
     }
 
     #translator-shell {
-        padding: 16px;
+        padding: 18px;
+        max-height: none;
     }
 
     .message {
         max-width: 95%;
+        padding: 14px 15px;
+    }
+
+    .message p {
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .message-label {
+        font-size: 0.8rem;
     }
 
     #controls-row {
@@ -344,7 +358,58 @@ main {
         align-items: stretch;
     }
 
+    .field-label {
+        font-size: 0.95rem;
+    }
+
+    #source-text,
+    #target-language {
+        font-size: 1rem;
+        padding: 14px;
+    }
+
+    #source-text {
+        min-height: 150px;
+    }
+
     #translate-btn {
         width: 100%;
+        font-size: 1rem;
+        min-height: 48px;
+        padding: 13px 20px;
+    }
+
+    .edit-textarea {
+        font-size: 1rem;
+        min-height: 80px;
+    }
+
+    .save-btn,
+    .cancel-btn {
+        min-height: 40px;
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 420px) {
+    #logo {
+        width: 86px;
+        margin-right: 0.7rem;
+    }
+
+    #title-h1 {
+        font-size: 1.9rem;
+    }
+
+    #title-h4 {
+        font-size: 0.95rem;
+    }
+
+    #translator-shell {
+        padding: 14px;
+    }
+
+    #chat-panel {
+        padding: 14px;
     }
 }
