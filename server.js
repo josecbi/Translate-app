@@ -142,7 +142,7 @@ app.post('/translate', async (req, res) => {
 
         res.end()
     } catch (err) {
-        console.error('OpenAI error:', err.message)
+        console.error('Error:', err.message)
         if (!res.headersSent) {
             res.status(502).json({ error: 'Translation service unavailable. Please try again.' })
         } else {
