@@ -83,6 +83,21 @@ main {
     max-height: calc(100vh - 200px);
 }
 
+.error-banner {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #f4a5a5;
+    background: #fff2f2;
+    color: #8f1d1d;
+    font-size: 0.93rem;
+    font-weight: 600;
+}
+
+.error-banner.is-hidden {
+    display: none;
+}
+
 #chat-panel {
     background: var(--surface-soft);
     border-radius: 14px;
@@ -153,6 +168,12 @@ main {
 .message-ai {
     background: var(--ai-bubble);
     border: 1px solid #d8e4ef;
+}
+
+.message-ai.message-error {
+    border-color: #f2a8a8;
+    background: #fff5f5;
+    color: #7d2020;
 }
 
 .message-label {
@@ -319,6 +340,35 @@ main {
 
 #translate-btn:active {
     transform: translateY(1px);
+}
+
+#translate-btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.loading-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #5f6f81;
+    font-style: italic;
+}
+
+.loading-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #c3d5e2;
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 720px) {

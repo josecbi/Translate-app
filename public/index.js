@@ -3,9 +3,44 @@ const sourceTextEl = document.getElementById('source-text');
 const targetLanguageEl = document.getElementById('target-language');
 const conversationLog = document.getElementById('conversation-log');
 const translateBtn = document.getElementById('translate-btn');
+const translatorShell = document.getElementById('translator-shell');
 const MAX_TEXT_LENGTH = 1200;
 const DISALLOWED_SYMBOLS = new Set(['{', '}', '$', '\\', '`']);
 const ALLOWED_TEXT_SYMBOLS = new Set([' ', '\n', '\t', '.', ',', '!', '?', ';', ':', '\'', '"', '(', ')', '-', '¿', '¡']);
+
+const errorBanner = document.createElement('div');
+errorBanner.id = 'error-banner';
+errorBanner.className = 'error-banner is-hidden';
+errorBanner.setAttribute('role', 'alert');
+errorBanner.setAttribute('aria-live', 'assertive');
+translatorShell.prepend(errorBanner);
+
+let isTranslating = false;
+
+function setFormLoadingState(isLoading) {
+    translateBtn.disabled = isLoading;
+    translateBtn.textContent = isLoading ? 'Translating...' : 'Translate';
+    form.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+}
+
+function showLoader(targetElement, message = 'Translating') {
+    targetElement.replaceChildren();
+    targetElement.classList.add('loading-text');
+
+    const spinner = document.createElement('span');
+    spinner.className = 'loading-spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+
+    const label = document.createElement('span');
+    label.textContent = message;
+
+    targetElement.append(spinner, label);
+}
+
+function hideLoader(targetElement) {
+    targetElement.classList.remove('loading-text');
+    targetElement.replaceChildren();
+}
 
 function sanitizeUserText(text, options = {}) {
     const { trim = true } = options;
@@ -87,6 +122,11 @@ sourceTextEl.addEventListener('input', () => {
 
 async function handleTranslate(event) {
     event.preventDefault();
+    clearError();
+
+    if (isTranslating) {
+        return;
+    }
 
     const validation = validateTextInput(sourceTextEl.value);
     const text = validation.text;
@@ -100,13 +140,20 @@ async function handleTranslate(event) {
     const languageLabel = targetLanguageEl.options[targetLanguageEl.selectedIndex].text;
     const { userBubble, aiBubble, aiText } = appendMessage(text, languageLabel, language);
     sourceTextEl.value = '';
+    showLoader(aiText);
+    setFormLoadingState(true);
+    isTranslating = true;
 
     try {
         await translateText(text, language, aiText);
     } catch (error) {
-        userBubble.remove();
-        aiBubble.remove();
+        hideLoader(aiText);
+        aiText.textContent = `Error: ${error.message}`;
+        aiBubble.classList.add('message-error');
         showError(error.message);
+    } finally {
+        setFormLoadingState(false);
+        isTranslating = false;
     }
 }
 
@@ -118,11 +165,16 @@ translateBtn.addEventListener('click', async (event) => {
 });
 
 async function translateText(sourceText, targetLanguage, targetElement) {
-    const response = await fetch('/translate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sourceText, targetLanguage }),
-    });
+    let response;
+    try {
+        response = await fetch('/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sourceText, targetLanguage }),
+        });
+    } catch {
+        throw new Error('Unable to connect to the server. Please check your internet connection.');
+    }
 
     if (!response.ok) {
         const errorText = await response.text();
@@ -141,7 +193,7 @@ async function translateText(sourceText, targetLanguage, targetElement) {
 
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
-    targetElement.textContent = '';
+    hideLoader(targetElement);
 
     while (true) {
         const { done, value } = await reader.read();
@@ -274,22 +326,26 @@ function editMessage(userBubble, aiText, language) {
         }
 
         renderUserBubble(userBubble, nextText, () => editMessage(userBubble, aiText, language));
-        aiText.textContent = 'Translating...';
+        showLoader(aiText);
 
         try {
             await translateText(nextText, language, aiText);
         } catch (error) {
+            hideLoader(aiText);
             renderUserBubble(userBubble, currentText, () => editMessage(userBubble, aiText, language));
-            aiText.textContent = '';
+            aiText.textContent = `Error: ${error.message}`;
+            aiText.parentElement?.classList.add('message-error');
             showError(error.message);
         }
     });
 }
 
 function showError(message) {
-    const error = document.createElement('p');
-    error.className = 'error-message';
-    error.textContent = message;
-    conversationLog.appendChild(error);
-    setTimeout(() => error.remove(), 4000);
+    errorBanner.textContent = message;
+    errorBanner.classList.remove('is-hidden');
+}
+
+function clearError() {
+    errorBanner.textContent = '';
+    errorBanner.classList.add('is-hidden');
 }
