@@ -7,7 +7,8 @@ const MAX_TEXT_LENGTH = 1200;
 const DISALLOWED_SYMBOLS = new Set(['{', '}', '$', '\\', '`']);
 const ALLOWED_TEXT_SYMBOLS = new Set([' ', '\n', '\t', '.', ',', '!', '?', ';', ':', '\'', '"', '(', ')', '-', '¿', '¡']);
 
-function sanitizeUserText(text) {
+function sanitizeUserText(text, options = {}) {
+    const { trim = true } = options;
     const purified = DOMPurify.sanitize(String(text), {
         ALLOWED_TAGS: [],
         ALLOWED_ATTR: [],
@@ -24,7 +25,7 @@ function sanitizeUserText(text) {
         cleaned += char;
     }
 
-    return cleaned.trim();
+    return trim ? cleaned.trim() : cleaned;
 }
 
 function isLetter(char) {
@@ -74,7 +75,7 @@ function validateTextInput(rawText) {
 }
 
 sourceTextEl.addEventListener('input', () => {
-    const cleaned = sanitizeUserText(sourceTextEl.value);
+    const cleaned = sanitizeUserText(sourceTextEl.value, { trim: false });
     if (cleaned !== sourceTextEl.value) {
         sourceTextEl.value = cleaned;
     }
@@ -244,7 +245,7 @@ function editMessage(userBubble, aiText, language) {
     textarea.select();
 
     textarea.addEventListener('input', () => {
-        const cleaned = sanitizeUserText(textarea.value);
+        const cleaned = sanitizeUserText(textarea.value, { trim: false });
         if (cleaned !== textarea.value) {
             textarea.value = cleaned;
         }
